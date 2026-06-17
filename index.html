@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TV Show Search — приклад архітектури веб-застосунку</title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- type="module" вмикає ES6-модулі (import/export) і автоматично defer.
+       ВАЖЛИВО: через file:// модулі НЕ працюють (CORS-помилка).
+       Запускати лише через Live Server або GitHub Pages (тобто по http/https). -->
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <header>
+      <p>
+        Приклад веб-застосунку, написаного на простому JavaScript, що демонструє
+        патерн UDF (Unidirectional Data Flow) та розподіл відповідальності між
+        окремими модулями (JS-файлами)
+      </p>
+      <h1>Пошук серіалів</h1>
+    </header>
+
+    <main>
+      <form id="searchForm" autocomplete="off">
+        <input
+          type="text"
+          name="query"
+          placeholder="Назва серіалу..."
+          aria-label="Назва серіалу"
+          required
+        />
+        <button type="submit">Шукати</button>
+      </form>
+
+      <!-- Контейнери, у які модулі ui/ рендерять поточний стан.
+         Жоден інший файл не чіпає DOM напряму. -->
+      <section id="status" aria-live="polite"></section>
+      <section id="results" class="grid"></section>
+
+      <aside>
+        <h2>Обране</h2>
+        <ul id="favorites"></ul>
+      </aside>
+    </main>
+  </body>
+</html>
